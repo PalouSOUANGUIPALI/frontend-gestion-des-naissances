@@ -1,5 +1,51 @@
+import { DECLARATIONS, formatDate } from "../../utils";
+
 function Declarations() {
-  return <div className="border border-blue-200">Déclarations</div>;
+  return (
+    <div className="bg-white shadow-md rounded-md">
+      <article className="grid grid-cols-12 items-center">
+        <span className={`py-2`}>Date</span>
+        <span className={`py-2 col-span-2 flex flex-col`}>Enfant</span>
+        <span className={`py-2`}>Date de Naiss</span>
+        <span className={`py-2`}>Hôpital de Naiss</span>
+        <span className={`py-2 col-span-2 flex flex-col`}>Parent 1</span>
+        <span className={`py-2 col-span-2 flex flex-col`}>Parent 2</span>
+        <span className={`py-2`}>Status</span>
+        <span className={`py-2 col-span-2 flex flex-col`}>ACTIONS</span>
+      </article>
+
+      {DECLARATIONS.map((item, index) => (
+        <article
+          key={item.id}
+          className={`grid grid-cols-12 border p-4 items-center ${
+            index % 2 ? "bg-gray-300" : null
+          }`}
+        >
+          <span className={`py-2`}>{formatDate(item.registered)}</span>
+          <span className={`py-2 col-span-2 flex flex-col`}>
+            <span>{item.child.firstName}</span>
+            <span className="uppercase">{item.child.lastName}</span>
+          </span>
+          <span className={`py-2`}>{formatDate(item.child.birthDate)}</span>
+          <span className={`py-2`}>
+            <span>{item.company.name}</span>
+          </span>
+
+          <span className={`py-2 col-span-2 flex flex-col`}>
+            <span>{item.firstParent.firstName}</span>
+            <span className="uppercase">{item.firstParent.lastName}</span>
+          </span>
+
+          <span className={` py-2 col-span-2 flex flex-col`}>
+            <span>{item.secondParent.firstName}</span>
+            <span className="uppercase">{item.secondParent.lastName}</span>
+          </span>
+          <span className={`py-2`}>{item.status}</span>
+          <span className={`py-2 col-span-2 flex flex-col`}>ACTIONS</span>
+        </article>
+      ))}
+    </div>
+  );
 }
 
 export default Declarations;

@@ -11,7 +11,7 @@ function ErrorPage() {
 
   return (
     <div>
-      <h1>Désolé, la page que vous rechercez, n'existe pas</h1>
+      <h1>Désolé, la page que vous recherchez, n'existe pas</h1>
       <p>
         <i>{error?.statusText || error?.message}</i>
       </p>

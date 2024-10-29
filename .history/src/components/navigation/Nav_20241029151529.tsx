@@ -1,0 +1,19 @@
+import { Link } from "react-router-dom";
+
+function Nav() {
+  return (
+    <nav className="bg-white shadow-md w-56 flex flex-col justify-between fixed top-0 left-0 bottom-0">
+      <Link to={"/private/declarations"}>Les nouvelles vies</Link>
+      <ul>
+        <li>
+          <Link to={"/private/declarations"}>Les déclarations</Link>
+        </li>
+      </ul>
+      <button type="button" onClick={() => null}>
+        Déconnexion
+      </button>
+    </nav>
+  );
+}
+
+export default Nav;

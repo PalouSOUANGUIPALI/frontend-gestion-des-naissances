@@ -1,11 +1,20 @@
-import {
-  DECLARATIONS,
-  formatDate,
-  getStatusColor,
-  getStatusLabel,
-} from "../utils";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { useEffect, useState } from "react";
+import { formatDate, getStatusColor, getStatusLabel } from "../utils";
 
 function Declarations() {
+  const [declarations, setDeclarations] = useState<any>([]);
+
+  const search = async () => {
+    const response = await fetch("http://localhost:8080/declarations");
+    const data = await response.json();
+    setDeclarations(data);
+  };
+
+  useEffect(() => {
+    search();
+  }, []);
+
   return (
     <div className="bg-white shadow-md rounded-md">
       <article className="grid grid-cols-12 items-center">
@@ -19,7 +28,7 @@ function Declarations() {
         <span className={`p-2 col-span-2 flex flex-col`}>ACTIONS</span>
       </article>
 
-      {DECLARATIONS.map((item, index) => (
+      {declarations.map((item: any, index: number) => (
         <article
           key={item.id}
           className={`grid grid-cols-12 border p-4 items-center ${

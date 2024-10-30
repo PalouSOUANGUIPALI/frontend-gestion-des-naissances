@@ -3,7 +3,7 @@ import {
   formatDate,
   getStatusColor,
   getStatusLabel,
-} from "../../utils";
+} from "../utils";
 
 function Declarations() {
   return (

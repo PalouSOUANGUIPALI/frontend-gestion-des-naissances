@@ -2,8 +2,9 @@ import { createBrowserRouter } from "react-router-dom";
 import App from "../App";
 import ErrorPage from "../error-page";
 import PrivateLayout from "../layouts/PrivateLayout";
-import Declarations from "../layouts/pages/Declarations";
-import Home from "../layouts/pages/Home";
+import Home from "../pages/Home";
+import Declarations from "../pages/Declarations";
+import Requests from "../pages/requests/Request";
 
 const router = createBrowserRouter([
   {
@@ -23,6 +24,10 @@ const router = createBrowserRouter([
           {
             path: "declarations",
             element: <Declarations />,
+          },
+          {
+            path: "requests",
+            element: <Requests />,
           },
         ],
       },

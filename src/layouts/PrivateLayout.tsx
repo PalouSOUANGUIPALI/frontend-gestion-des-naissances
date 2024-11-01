@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import Nav from "../components/navigation/Nav";
+import Nav from "@/components/navigation/Nav";
 
 function PrivateLayout() {
   return (

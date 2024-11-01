@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
-import { formatDate, getStatusColor, getStatusLabel } from "../utils";
+import { formatDate, getStatusColor, getStatusLabel } from "@/utils";
+import { Declaration } from "@/types/Declaration";
 
 function Declarations() {
-  const [declarations, setDeclarations] = useState<any>([]);
+  const [declarations, setDeclarations] = useState<Declaration[]>([]);
 
   const search = async () => {
     const response = await fetch("http://localhost:8080/declarations");
@@ -28,7 +29,7 @@ function Declarations() {
         <span className={`p-2 col-span-2 flex flex-col`}>ACTIONS</span>
       </article>
 
-      {declarations.map((item: any, index: number) => (
+      {declarations.map((item: Declaration, index: number) => (
         <article
           key={item.id}
           className={`grid grid-cols-12 border p-4 items-center ${
@@ -40,7 +41,9 @@ function Declarations() {
             <span>{item.child.firstName}</span>
             <span className="uppercase">{item.child.lastName}</span>
           </span>
-          <span className={`p-2`}>{formatDate(item.child.birthDate)}</span>
+          <span className={`p-2`}>
+            {item?.child?.birthDate ? formatDate(item.child.birthDate) : null}
+          </span>
           <span className={`p-2`}>
             <span>{item.company.name}</span>
           </span>

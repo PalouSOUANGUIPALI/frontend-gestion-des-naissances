@@ -1,11 +1,14 @@
+import { useRequests } from "@/hooks/use-Requests/useRequests";
+import { Request } from "@/types/Request";
 import {
-  DEMANDES,
+  //DEMANDES,
   formatDate,
   getStatusColor,
   getStatusLabel,
-} from "../../utils";
+} from "@/utils";
 
 function Requests() {
+  const { demandes } = useRequests();
   return (
     <div className="bg-white shadow-md rounded-md">
       <article className="grid grid-cols-12 items-center">
@@ -13,13 +16,14 @@ function Requests() {
         <span className={`p-2 col-span-2 flex flex-col`}>Enfant</span>
         <span className={`p-2`}>Date de Naiss</span>
         <span className={`p-2`}>Hôpital de Naiss</span>
-        <span className={`p-2 col-span-2 flex flex-col`}>Parent 1</span>
-        <span className={`p-2 col-span-2 flex flex-col`}>Parent 2</span>
-        <span className={`p-2 text-center`}>Status</span>
-        <span className={`p-2 col-span-2 flex flex-col`}>ACTIONS</span>
+        <span className={`p-2 col-span-2 flex flex-col`}>Parent</span>
+        <span className={`p-2 col-span-2 text-center`}>Status</span>
+        <span className={`p-2 col-span-2 text-center flex flex-col`}>
+          ACTIONS
+        </span>
       </article>
 
-      {DEMANDES.map((item, index) => (
+      {demandes.map((item: Request, index: number) => (
         <article
           key={item.id}
           className={`grid grid-cols-12 border p-4 items-center ${
@@ -31,24 +35,26 @@ function Requests() {
             <span>{item.child.firstName}</span>
             <span className="uppercase">{item.child.lastName}</span>
           </span>
-          <span className={`p-2`}>{formatDate(item.child.birthDate)}</span>
+          <span className={`p-2`}>
+            {item?.child?.birthDate ? formatDate(item.child.birthDate) : null}
+          </span>
           <span className={`p-2`}>
             <span>{item.company.name}</span>
           </span>
-
-          <span className={`p-2 col-span-2 flex flex-col`}>
-            <span>{item.firstParent.firstName}</span>
-            <span className="uppercase">{item.firstParent.lastName}</span>
-          </span>
-
           <span className={` p-2 col-span-2 flex flex-col`}>
-            <span>{item.secondParent.firstName}</span>
-            <span className="uppercase">{item.secondParent.lastName}</span>
+            <span>{item.Parent.firstName}</span>
+            <span className="uppercase">{item.Parent.lastName}</span>
           </span>
-          <span className={`p-2 text-center ${getStatusColor(item.status)}`}>
+          <span
+            className={`p-2 text-center col-span-2 ${getStatusColor(
+              item.status
+            )}`}
+          >
             {getStatusLabel(item.status)}
           </span>
-          <span className={`p-2 col-span-2 flex flex-col`}>ACTIONS</span>
+          <span className={`p-2 col-span-2 text-center flex flex-col`}>
+            ACTIONS
+          </span>
         </article>
       ))}
     </div>

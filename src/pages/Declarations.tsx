@@ -6,8 +6,8 @@ import { useDeclarations } from "@/hooks";
 function Declarations() {
   const { declarations } = useDeclarations();
   return (
-    <div className="bg-white shadow-md rounded-md">
-      <article className="grid grid-cols-12 items-center">
+    <div className="bg-white shadow-md rounded-md ">
+      <article className="grid grid-cols-12 place-items-center">
         <span className={`p-2`}>Date</span>
         <span className={`p-2 col-span-2 flex flex-col`}>Enfant</span>
         <span className={`p-2`}>Date de Naiss</span>
@@ -21,7 +21,7 @@ function Declarations() {
       {declarations.map((item: Declaration, index: number) => (
         <article
           key={item.id}
-          className={`grid grid-cols-12 border p-4 items-center ${
+          className={`grid grid-cols-12 border p-4 place-items-center ${
             index % 2 ? "bg-gray-300" : null
           }`}
         >

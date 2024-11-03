@@ -1,4 +1,4 @@
-import { useRequests } from "@/hooks/use-Requests/useRequests";
+import { useRequests } from "@/hooks";
 import { Request } from "@/types/Request";
 import {
   //DEMANDES,
@@ -11,16 +11,14 @@ function Requests() {
   const { demandes } = useRequests();
   return (
     <div className="bg-white shadow-md rounded-md">
-      <article className="grid grid-cols-12 items-center">
+      <article className="grid grid-cols-12  place-items-center ">
         <span className={`p-2`}>Date</span>
         <span className={`p-2 col-span-2 flex flex-col`}>Enfant</span>
         <span className={`p-2`}>Date de Naiss</span>
         <span className={`p-2`}>Hôpital de Naiss</span>
         <span className={`p-2 col-span-2 flex flex-col`}>Parent</span>
-        <span className={`p-2 col-span-2 text-center`}>Status</span>
-        <span className={`p-2 col-span-2 text-center flex flex-col`}>
-          ACTIONS
-        </span>
+        <span className={`p-2 text-center`}>Status</span>
+        <span className={`p-2 col-span-2 flex flex-col`}>ACTIONS</span>
       </article>
 
       {demandes.map((item: Request, index: number) => (
@@ -41,18 +39,14 @@ function Requests() {
           <span className={`p-2`}>
             <span>{item.company.name}</span>
           </span>
-          <span className={` p-2 col-span-2 flex flex-col`}>
+          <span className={` p-2 col-span-2 flex flex-col text-center`}>
             <span>{item.Parent.firstName}</span>
             <span className="uppercase">{item.Parent.lastName}</span>
           </span>
-          <span
-            className={`p-2 text-center col-span-2 ${getStatusColor(
-              item.status
-            )}`}
-          >
+          <span className={`p-2 ${getStatusColor(item.status)}`}>
             {getStatusLabel(item.status)}
           </span>
-          <span className={`p-2 col-span-2 text-center flex flex-col`}>
+          <span className={`p-2 col-span-2 flex flex-col text-center`}>
             ACTIONS
           </span>
         </article>

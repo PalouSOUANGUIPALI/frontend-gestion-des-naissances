@@ -11,20 +11,20 @@ function Requests() {
   const { demandes } = useRequests();
   return (
     <div className="bg-white shadow-md rounded-md">
-      <article className="grid grid-cols-12  place-items-center ">
+      <article className="grid grid-cols-12  items-center ">
         <span className={`p-2`}>Date</span>
-        <span className={`p-2 col-span-2 flex flex-col`}>Enfant</span>
+        <span className={`p-2 col-span-2`}>Enfant</span>
         <span className={`p-2`}>Date de Naiss</span>
         <span className={`p-2`}>Hôpital de Naiss</span>
-        <span className={`p-2 col-span-2 flex flex-col`}>Parent</span>
-        <span className={`p-2 text-center`}>Status</span>
-        <span className={`p-2 col-span-2 flex flex-col`}>ACTIONS</span>
+        <span className={`p-2 col-span-2 text-center`}>Parent</span>
+        <span className={`p-2 text-center `}>Status</span>
+        <span className={`p-2 col-span-2 text-center`}>ACTIONS</span>
       </article>
 
       {demandes.map((item: Request, index: number) => (
         <article
           key={item.id}
-          className={`grid grid-cols-12 border p-4 items-center ${
+          className={`grid grid-cols-12 border items-center ${
             index % 2 ? "bg-gray-300" : null
           }`}
         >

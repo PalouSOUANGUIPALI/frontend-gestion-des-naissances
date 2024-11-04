@@ -1,8 +1,9 @@
 import { Declaration } from "@/types/Declaration";
 import DeclarationItem from "./DeclarationItem";
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function DeclarationsItems(props: any) {
+type Props = {
+  declarations: Declaration[];
+};
+function DeclarationsItems(props: Props) {
   const { declarations } = props;
   return (
     <>
@@ -11,7 +12,7 @@ function DeclarationsItems(props: any) {
         <span className={`p-2 col-span-2`}>Enfant</span>
         <span className={`p-2`}>Date de Naiss</span>
         <span className={`p-2`}>Hôpital de Naiss</span>
-        <span className={`p-2 col-span-2`}>Parent 1</span>
+        <span className={`p-6 col-span-2`}>Parent 1</span>
         <span className={`p-2 col-span-2`}>Parent 2</span>
         <span className={`p-2 `}>Status</span>
         <span className={`col-span-2 text-center`}>ACTIONS</span>

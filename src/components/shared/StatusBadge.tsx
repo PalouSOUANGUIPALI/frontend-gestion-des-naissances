@@ -1,7 +1,9 @@
 import { getStatusColor, getStatusLabel } from "@/utils";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-function StatusBadge({ status }: any) {
+type Props = {
+  status: string;
+};
+function StatusBadge({ status }: Props) {
   return (
     <span className={`p-2 text-center ${getStatusColor(status)}`}>
       {getStatusLabel(status)}

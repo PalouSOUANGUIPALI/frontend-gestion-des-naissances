@@ -1,8 +1,12 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-function ActionButton({ classes, label, action }: any) {
+type Props = {
+  classes: string;
+  children: React.ReactElement;
+  action: () => null;
+};
+function ActionButton({ classes, children, action }: Props) {
   return (
     <button type="button" className={`text-center ${classes}`} onClick={action}>
-      {label}
+      {children}
     </button>
   );
 }

@@ -1,12 +1,16 @@
 import { formatDate } from "@/utils";
 import ActionButton from "../shared/ActionButton";
 import StatusBadge from "../shared/StatusBadge";
+import { Declaration } from "@/types/Declaration";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function DeclarationItem({ declaration: item, index }: any) {
+type Props = {
+  declaration: Declaration;
+  index: number;
+};
+function DeclarationItem({ declaration: item, index }: Props) {
   return (
     <article
-      className={`grid grid-cols-12 border p-4 items-center ${
+      className={`grid grid-cols-12 border items-center ${
         index % 2 ? "bg-gray-300" : null
       }`}
     >
@@ -22,7 +26,7 @@ function DeclarationItem({ declaration: item, index }: any) {
         <span>{item.company.name}</span>
       </span>
 
-      <span className={`p-2 col-span-2 flex flex-col`}>
+      <span className={`p-6 col-span-2 flex flex-col`}>
         <span>{item.firstParent.firstName}</span>
         <span className="uppercase">{item.firstParent.lastName}</span>
       </span>
@@ -32,7 +36,9 @@ function DeclarationItem({ declaration: item, index }: any) {
         <span className="uppercase">{item.secondParent.lastName}</span>
       </span>
       <StatusBadge status={item.status} />
-      <ActionButton classes="col-span-2" label="actions" />
+      <ActionButton classes="col-span-2" action={() => null}>
+        <span>action</span>
+      </ActionButton>
     </article>
   );
 }

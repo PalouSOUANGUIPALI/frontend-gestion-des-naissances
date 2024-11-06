@@ -1,10 +1,13 @@
 import { Declaration } from "@/types/Declaration";
 import DeclarationItem from "./DeclarationItem";
+import { BiSort } from "react-icons/bi";
+
 type Props = {
   declarations: Declaration[];
+  sortByStatus: () => void;
 };
 function DeclarationsItems(props: Props) {
-  const { declarations } = props;
+  const { declarations, sortByStatus } = props;
   return (
     <>
       <article className="grid grid-cols-12 items-center">
@@ -14,7 +17,14 @@ function DeclarationsItems(props: Props) {
         <span className={`p-2`}>Hôpital de Naiss</span>
         <span className={`p-6 col-span-2`}>Parent 1</span>
         <span className={`p-2 col-span-2`}>Parent 2</span>
-        <span className={`p-2 `}>Status</span>
+        <button
+          type="button"
+          onClick={() => sortByStatus()}
+          className={`p-2 flex justify-between items-center `}
+        >
+          Status
+          <BiSort />
+        </button>
         <span className={`col-span-2 text-center`}>ACTIONS</span>
       </article>
 

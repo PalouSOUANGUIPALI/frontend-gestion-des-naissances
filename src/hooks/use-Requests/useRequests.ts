@@ -9,9 +9,10 @@ function useRequests() {
 
   const sortByStatus = () => {
     const sortedRequest = demandes.sort(
-      (itemOne: Request, itemTwo: Request) => {
-        const { status: itemOneStatus } = itemOne;
-        const { status: itemTWOStatus } = itemTwo;
+      (
+        { status: itemOneStatus }: Request,
+        { status: itemTWOStatus }: Request
+      ) => {
         let result = 0;
         if (itemOneStatus > itemTWOStatus) {
           result = 1;

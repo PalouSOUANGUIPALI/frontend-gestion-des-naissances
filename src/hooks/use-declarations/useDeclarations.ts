@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { search } from "@/services";
 import { Declaration } from "@/types/Declaration";
 import { useEffect, useState } from "react";

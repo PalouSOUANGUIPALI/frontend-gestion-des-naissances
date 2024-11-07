@@ -17,7 +17,7 @@ function Requests() {
           type="text"
           name=""
           id="rechercher"
-          placeholder="Rechercher par nom"
+          placeholder="Rechercher par nom et prenom"
           className="bg-gray-200 rounded-md py-3 px-2 w-96"
           ref={filterRef}
           onKeyUp={filterDemandes}

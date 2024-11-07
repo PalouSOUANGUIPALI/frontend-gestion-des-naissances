@@ -1,9 +1,12 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { search } from "@/services";
 import { Request } from "@/types/Request";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function useRequests() {
+  const filterRef = useRef<any>();
   const [demandes, setDemandes] = useState<Request[]>([]);
+  const [filteredDemandes, setFilteredDemandes] = useState<Request[]>([]);
   const [statusOrder, setStatusOrder] = useState(1);
   const [dateOrder, setDateOrder] = useState(1);
 
@@ -44,6 +47,24 @@ function useRequests() {
     setDemandes([...sortedRequest]);
   };
 
+  const filterDemandes = () => {
+    const filter = filterRef.current.value || "";
+    if (filter.length >= 2) {
+      const filteredDemandes = demandes.filter((item) => {
+        const {
+          child: { firstName, lastName },
+        } = item;
+        return (
+          firstName.toLowerCase().indexOf(filter.toLowerCase()) > -1 ||
+          lastName.toLowerCase().includes(filter.toLowerCase())
+        );
+      });
+      setFilteredDemandes([...filteredDemandes]);
+    } else {
+      setFilteredDemandes([...demandes]);
+    }
+  };
+
   const getDemandes = async () => {
     const data = await search("demandes");
     setDemandes(data);
@@ -52,6 +73,13 @@ function useRequests() {
   useEffect(() => {
     getDemandes();
   }, []);
-  return { demandes, sortByStatus, sortByDate };
+  return {
+    demandes,
+    sortByStatus,
+    sortByDate,
+    filterDemandes,
+    filteredDemandes,
+    filterRef,
+  };
 }
 export { useRequests };

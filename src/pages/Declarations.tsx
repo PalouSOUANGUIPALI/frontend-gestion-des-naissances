@@ -25,7 +25,7 @@ function Declarations() {
           onKeyUp={filterDeclaration}
         />
         <Link
-          to={"private/declarations/new"}
+          to={"/private/declarations/new"}
           className="bg-green-600 rounded-md text-white py-2 px-3"
         >
           Nouvelle déclaration

@@ -5,6 +5,7 @@ import PrivateLayout from "@/layouts/PrivateLayout";
 import Home from "@/pages/Home";
 import Declarations from "@/pages/Declarations";
 import Requests from "@/pages/requests/Request";
+import DeclarationEdit from "@/pages/DeclarationEdit";
 
 const router = createBrowserRouter([
   {
@@ -28,6 +29,10 @@ const router = createBrowserRouter([
           {
             path: "requests",
             element: <Requests />,
+          },
+          {
+            path: "declarations/new",
+            element: <DeclarationEdit />,
           },
         ],
       },

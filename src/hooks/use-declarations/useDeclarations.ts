@@ -1,9 +1,14 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { search } from "@/services";
 import { Declaration } from "@/types/Declaration";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function useDeclarations() {
+  const filterRef = useRef<any>();
   const [declarations, setDeclarations] = useState<Declaration[]>([]);
+  const [filteredDeclarations, setFilteredDeclarations] = useState<
+    Declaration[]
+  >([]);
   const [statusOrder, setStatusOrder] = useState(1);
   const [dateOrder, setDateOrder] = useState(1);
 
@@ -43,6 +48,24 @@ function useDeclarations() {
     );
     setDeclarations([...sortedDeclaration]);
   };
+  const filterDeclaration = () => {
+    const filter = filterRef.current.value || "";
+    if (filter.length >= 2) {
+      const filteredDeclarations = declarations.filter((item) => {
+        const {
+          child: { firstName, lastName },
+        } = item;
+        return (
+          firstName.toLowerCase().indexOf(filter.toLowerCase()) > -1 ||
+          lastName.toLowerCase().includes(filter.toLowerCase())
+        );
+      });
+      setFilteredDeclarations([...filteredDeclarations]);
+    } else {
+      setFilteredDeclarations([...declarations]);
+    }
+  };
+
   const getDeclarations = async () => {
     const data = await search("declarations");
     setDeclarations(data);
@@ -51,6 +74,13 @@ function useDeclarations() {
   useEffect(() => {
     getDeclarations();
   }, []);
-  return { declarations, sortByStatus, sortByDate };
+  return {
+    declarations,
+    sortByStatus,
+    sortByDate,
+    filterRef,
+    filterDeclaration,
+    filteredDeclarations,
+  };
 }
 export { useDeclarations };

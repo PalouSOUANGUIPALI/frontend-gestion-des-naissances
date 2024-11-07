@@ -1,9 +1,17 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import DeclarationsItems from "@/components/declarations/DeclarationsItems";
 import { useDeclarations } from "@/hooks";
 import { Link } from "react-router-dom";
 
 function Declarations() {
-  const { declarations, sortByStatus, sortByDate } = useDeclarations();
+  const {
+    declarations,
+    sortByStatus,
+    sortByDate,
+    filterRef,
+    filterDeclaration,
+    filteredDeclarations,
+  } = useDeclarations();
   return (
     <>
       <div className="bg-white shadow-md rounded-md mb-3 flex justify-between items-center py-3 px-3">
@@ -13,6 +21,8 @@ function Declarations() {
           id="rechercher"
           placeholder="Rechercher par nom"
           className="bg-gray-200 rounded-md py-3 px-2 w-96"
+          ref={filterRef}
+          onKeyUp={filterDeclaration}
         />
         <Link
           to={"private/declarations/new"}
@@ -23,7 +33,9 @@ function Declarations() {
       </div>
       <div className="bg-white shadow-md rounded-md ">
         <DeclarationsItems
-          declarations={declarations}
+          declarations={
+            filteredDeclarations.length ? filteredDeclarations : declarations
+          }
           sortByStatus={sortByStatus}
           sortByDate={sortByDate}
         />

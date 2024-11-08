@@ -1,13 +1,52 @@
-import { Profile } from "@/types/Profiles";
 import { SubmitHandler, useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+import { Declaration } from "@/types/Declaration";
+
+const REQUIRED_FIELD = "Ce champ est requis";
+
+const schema = yup
+  .object({
+    picture: yup.string().required(REQUIRED_FIELD),
+    comment: yup.string().required(REQUIRED_FIELD),
+    status: yup.string().required(REQUIRED_FIELD).default("NEW"),
+    registered: yup
+      .string()
+      .required(REQUIRED_FIELD)
+      .default(`${new Date().getTime()}`),
+    company: yup.object({
+      name: yup.string().required(REQUIRED_FIELD),
+      address: yup.string().required(REQUIRED_FIELD),
+    }),
+    child: yup.object({
+      gender: yup.string().required(REQUIRED_FIELD),
+      firstName: yup.string().required(REQUIRED_FIELD),
+      lastName: yup.string().required(REQUIRED_FIELD),
+      birthDate: yup.string().required(REQUIRED_FIELD),
+      birthTime: yup.string().required(REQUIRED_FIELD),
+    }),
+    firstParent: yup.object({
+      gender: yup.string().required(REQUIRED_FIELD),
+      firstName: yup.string().required(REQUIRED_FIELD),
+      lastName: yup.string().required(REQUIRED_FIELD),
+    }),
+    secondParent: yup.object({
+      gender: yup.string().required(REQUIRED_FIELD),
+      firstName: yup.string().required(REQUIRED_FIELD),
+      lastName: yup.string().required(REQUIRED_FIELD),
+    }),
+  })
+  .required();
 
 function DeclarationEdit() {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<Profile>();
-  const onSubmit: SubmitHandler<Profile> = (data) => console.log(data);
+  } = useForm<Declaration>({
+    resolver: yupResolver(schema),
+  });
+  const onSubmit: SubmitHandler<Declaration> = (data) => console.log(data);
 
   return (
     <article className="bg-white shadow-md rounded-md w-1/2 mx-auto p-4 ">
@@ -20,11 +59,9 @@ function DeclarationEdit() {
             type="text"
             id="child-firstname"
             placeholder="Saisir le prénom de l'enfant"
-            {...register("firstName", { required: true })}
+            {...register("child.firstName")}
           />
-          {errors.firstName && (
-            <p className="text-red-600">Ce champs est requis</p>
-          )}
+          <p className="text-red-600">{errors.child?.firstName?.message}</p>
         </div>
         <div className="form-field">
           <label htmlFor="child-lastName">Nom</label>
@@ -32,11 +69,9 @@ function DeclarationEdit() {
             type="text"
             id="child-lastName"
             placeholder="Saisir le nom de l'enfant"
-            {...register("lastName", { required: true })}
+            {...register("child.lastName")}
           />
-          {errors.lastName && (
-            <p className="text-red-600">Ce champs est requis</p>
-          )}
+          <p className="text-red-600">{errors.child?.lastName?.message}</p>
         </div>
         <div className="form-field">
           <label htmlFor="child-birthDate">
@@ -47,21 +82,17 @@ function DeclarationEdit() {
               type="date"
               id="child-birthDate"
               placeholder="Saisir la date de naissance de l'enfant"
-              {...register("birthDate", { required: true })}
+              {...register("child.birthDate")}
             />
             <input
               type="time"
               id="child-birthDate"
               placeholder="Saisir l'heure de naissance de l'enfant"
-              {...register("birthTime", { required: true })}
+              {...register("child.birthTime")}
             />
           </div>
-          {errors.birthDate && (
-            <p className="text-red-600">La date de naissance est requise</p>
-          )}
-          {errors.birthTime && (
-            <p className="text-red-600">L'heure de naissance est requise</p>
-          )}
+          <p className="text-red-600">{errors.child?.birthDate?.message}</p>
+          <p className="text-red-600">{errors.child?.birthTime?.message}</p>
         </div>
         <button type="submit">Enregistrer</button>
       </form>

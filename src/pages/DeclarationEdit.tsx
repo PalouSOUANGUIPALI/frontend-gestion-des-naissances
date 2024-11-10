@@ -292,7 +292,7 @@ function DeclarationEdit() {
             {/* INFORMATIONS COMPLEMENTAIRES */}
             <div className="form-field">
               <label htmlFor="comment">
-                Avez-vous des informations complémentaires à nous transmettre
+                Avez-vous des informations complémentaires à nous transmettre ?
               </label>
               <textarea
                 id="comment"

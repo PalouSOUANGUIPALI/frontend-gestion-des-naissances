@@ -9,6 +9,11 @@ function useDeclarations() {
   const [filteredDeclarations, setFilteredDeclarations] = useState<
     Declaration[]
   >([]);
+
+  const updateStatus = (data: { id: string; status: string }) => {
+    console.log(data);
+  };
+
   const [statusOrder, setStatusOrder] = useState(1);
   const [dateOrder, setDateOrder] = useState(1);
 
@@ -75,11 +80,12 @@ function useDeclarations() {
     getDeclarations();
   }, []);
   return {
-    declarations,
     sortByStatus,
     sortByDate,
-    filterRef,
     filterDeclaration,
+    updateStatus,
+    filterRef,
+    declarations,
     filteredDeclarations,
   };
 }

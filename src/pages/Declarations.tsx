@@ -10,6 +10,7 @@ function Declarations() {
     filterRef,
     filterDeclaration,
     filteredDeclarations,
+    updateStatus,
   } = useDeclarations();
   return (
     <>
@@ -35,6 +36,7 @@ function Declarations() {
           declarations={
             filteredDeclarations.length ? filteredDeclarations : declarations
           }
+          updateStatus={updateStatus}
           sortByStatus={sortByStatus}
           sortByDate={sortByDate}
         />

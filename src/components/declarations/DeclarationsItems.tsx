@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Declaration } from "@/types/Declaration";
 import DeclarationItem from "./DeclarationItem";
 import { BiSort } from "react-icons/bi";
@@ -6,9 +7,10 @@ type Props = {
   declarations: Declaration[];
   sortByStatus: () => void;
   sortByDate: () => void;
+  updateStatus: (props: any) => void;
 };
 function DeclarationsItems(props: Props) {
-  const { declarations, sortByStatus, sortByDate } = props;
+  const { declarations, sortByStatus, sortByDate, updateStatus } = props;
   return (
     <>
       <article className="grid grid-cols-12 items-center">
@@ -37,7 +39,12 @@ function DeclarationsItems(props: Props) {
       </article>
 
       {declarations.map((item: Declaration, index: number) => (
-        <DeclarationItem declaration={item} index={index} key={item.id} />
+        <DeclarationItem
+          action={updateStatus}
+          declaration={item}
+          index={index}
+          key={item.id}
+        />
       ))}
     </>
   );

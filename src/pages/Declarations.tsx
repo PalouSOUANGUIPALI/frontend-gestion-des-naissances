@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import DeclarationsItems from "@/components/declarations/DeclarationsItems";
 import { useDeclarations } from "@/hooks";
 import { Link } from "react-router-dom";
